@@ -203,7 +203,7 @@ function isObjectType(tsType: ts.Type) {
 }
 
 function isArrayType(checker: ts.TypeChecker, tsType: ts.Type) {
-    const typeNode = checker.typeToTypeNode(tsType);
+    const typeNode = checker.typeToTypeNode(tsType, undefined, undefined);
     return typeNode && (typeNode.kind === ts.SyntaxKind.ArrayType || typeNode.kind === ts.SyntaxKind.TupleType);
 }
 
@@ -239,6 +239,9 @@ function getArrayItemsType(checker: ts.TypeChecker, tsType: ts.Type): ts.Type {
 
 function getProperties(checker: ts.TypeChecker, tsType: ts.Type): Property[] {
     const symbol = tsType.aliasSymbol || tsType.symbol;
+    if (!symbol.declarations || symbol.declarations.length === 0) {
+        return [];
+    }
     const aliasTypeDeclaration = symbol.declarations[0];
     return tsType.getProperties().map(q => ({
         name: q.name,

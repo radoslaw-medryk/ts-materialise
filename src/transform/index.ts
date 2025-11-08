@@ -48,13 +48,15 @@ function getVisitor(program: ts.Program, ctx: ts.TransformationContext) {
       const type = extract(checker, t);
       const flat = FLAT.stringify(type);
 
-      const clonedNode = ts.getMutableClone(node);
-      clonedNode.arguments = ts.createNodeArray([
-        ts.createStringLiteral(flat),
-        ...node.arguments,
-      ]);
-
-      return clonedNode;
+      return ctx.factory.updateCallExpression(
+          node,
+          node.expression,
+          node.typeArguments,
+          ctx.factory.createNodeArray([
+            ctx.factory.createStringLiteral(flat),
+            ...node.arguments,
+          ])
+      );
     }
     return ts.visitEachChild(node, visitor, ctx);
   };
