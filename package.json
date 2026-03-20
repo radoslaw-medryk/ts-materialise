@@ -9,7 +9,7 @@
         "build": "tsc"
     },
     "dependencies": {
-        "flatted": "^2.0.2"
+        "flatted": "^3.4.2"
     },
     "devDependencies": {
         "ts-node": "^8.10.1",
